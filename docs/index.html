@@ -48,7 +48,7 @@
   .title { font-size: 17px; font-weight: 650; margin: 0; }
   .title a { color: var(--ink); text-decoration: none; }
   .title a:hover { color: var(--accent); text-decoration: underline; }
-  .company { color: var(--muted); margin-top: 2px; }
+  .company { color: var(--muted); margin-top: 2px; font-size: 14px; }
   .company b { color: var(--ink); font-weight: 600; }
   .salary { white-space: nowrap; font-weight: 700; color: var(--good); background: var(--good-soft);
             padding: 4px 10px; border-radius: 8px; font-size: 14px; }
@@ -60,6 +60,9 @@
   .summary { margin: 10px 0 0; font-size: 14px; }
   .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
   .chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .links { max-width: 980px; margin: 0 auto; padding: 10px 20px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+  .links a { color: var(--accent); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; text-decoration: none; }
+  .links a:hover { border-color: var(--accent); }
   .empty { text-align: center; color: var(--muted); padding: 48px 0; }
   @media (max-width: 600px) { .card { grid-template-columns: 1fr; } .btn { text-align: center; }
     dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
@@ -77,6 +80,7 @@
   </div>
   <input type="search" id="q" placeholder="Filtruoti: pozicija, įmonė, miestas…">
 </div>
+<div class="links" id="links"></div>
 <main id="list"></main>
 
 <script>
@@ -92,7 +96,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&l
 const norm = s => String(s ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const jobDay = j => dayKey(j.posted_at && j.posted_at < j.first_seen ? j.posted_at : j.first_seen);
 const SOURCES = { cvbankas: "CVbankas.lt", cvonline: "CVonline.lt", cvmarket: "CVmarket.lt",
-                  cvlt: "CV.lt", uzt: "Užimtumo tarnyba" };
+                  cvlt: "CV.lt", uzt: "Užimtumo tarnyba (uzt.lt)", valstybe: "Valstybės tarnyba (lrvalstybe.lt)" };
 
 function netSalary(j) {
   const n = v => Math.round(v).toLocaleString("lt-LT");
@@ -105,7 +109,6 @@ function netSalary(j) {
 
 function card(j) {
   const rows = [];
-  if (j.company) rows.push(["Įmonė", esc(j.company)]);
   if (j.company_activity) rows.push(["Įmonės veikla", esc(j.company_activity)]);
   if (j.city) rows.push(["Vieta", esc(j.city)]);
   if (j.summary) rows.push(["Santrauka", esc(j.summary)]);
@@ -116,6 +119,7 @@ function card(j) {
     <div>
       ${flags ? `<div>${flags}</div>` : ""}
       <h2 class="title">${esc(j.title || "Be pavadinimo")}</h2>
+      <div class="company">${esc(j.company || "")}${j.city ? ` · ${esc(j.city)}` : ""}</div>
       ${netSalary(j)}
     </div>
     <a class="btn" href="${esc(j.url)}" target="_blank" rel="noopener">Atidaryti skelbimą →</a>
@@ -161,9 +165,15 @@ async function load() {
   try {
     const r = await fetch("data/jobs.json?t=" + Date.now(), { cache: "no-store" });
     DATA = await r.json();
-    const src = (DATA.sources_ok || []).map(s => SOURCES[s] || s).join(", ") || "—";
+    const ok = DATA.sources_ok || [], all = DATA.sources_enabled || ok;
+    const src = all.map(x => (ok.includes(x) ? "✓ " : "✗ ") + (SOURCES[x] || x)).join(", ") || "—";
     document.getElementById("meta").textContent =
-      `Atnaujinta ${DATA.updated_at ? fmtTime(DATA.updated_at) : "—"} · Paieška: ${(DATA.queries || []).join(", ")} · Šaltiniai: ${src}`;
+      `Atnaujinta ${DATA.updated_at ? fmtTime(DATA.updated_at) : "—"} · Šaltiniai: ${src}` +
+      (DATA.min_net_salary ? ` · Nuo ${DATA.min_net_salary} € į rankas` : "");
+    const links = DATA.external_links || [];
+    document.getElementById("links").innerHTML = links.length
+      ? "Taip pat peržiūrėkite: " + links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ↗</a>`).join("")
+      : "";
   } catch (e) {
     document.getElementById("meta").textContent = "Nepavyko įkelti duomenų.";
   }
