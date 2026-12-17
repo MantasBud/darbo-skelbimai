@@ -28,6 +28,7 @@ Viskas nustatoma faile `config.yaml`:
 | `filters.include_any` / `include_all` | žodžiai, kurių turi būti skelbimo tekste |
 | `filters.exclude_any` | skelbimai su šiais žodžiais atmetami |
 | `filters.cities` | tinkami miestai (pvz. `nuotol` – nuotolinis darbas) |
+| `filters.require_company` | `true` – anoniminiai skelbimai (be įmonės pavadinimo) nerodomi |
 | `filters.title_exclude_any` | skelbimai su šiais žodžiais pavadinime atmetami |
 | `filters.min_net_salary` | minimalus atlyginimas **į rankas**, EUR/mėn. (valandinis × 168) |
 | `priority_flags` | žymės, pagal kurias skelbimai keliami į viršų (pvz. vokiečių kalba, nuotolinis darbas) |
@@ -42,10 +43,23 @@ Dauguma skelbimų nurodo sumą neatskaičius mokesčių. Ji perskaičiuojama į 
 
 ## Kaip veikia
 
-- `scraper.py` atidaro portalų paieškos puslapius, randa skelbimų nuorodas, atidaro naujus skelbimus ir išgauna duomenis iš struktūrizuotų `JobPosting` (schema.org) duomenų, o jei jų nėra – iš puslapio teksto.
-- CV.lt ir uzt.lt peržiūrimi kitaip: skriptas atidaro kelis naujausių skelbimų sąrašo puslapius (`list_url`) ir pasilieka tik tuos, kurių pavadinime yra visi paieškos frazės žodžiai (galūnės nesvarbu). Todėl paieškos frazes rašykite tokias, kokios būna pavadinimuose (pvz. „pirkimų specialistas“, o ne „viešieji pirkimai“).
-- Skelbimai, kurių nebėra paieškos rezultatuose, kas `recheck_after_hours` valandų tikrinami atskirai. Jei puslapis grąžina 404, nukreipia kitur, praėjusi galiojimo data arba parašyta, kad skelbimas nebegalioja, skelbimas pašalinamas. Jei portalas laikinai blokuoja, skelbimas **nepašalinamas**.
-- Rezultatas saugomas `docs/data/jobs.json` (įrašomas į repozitoriją), puslapis – `docs/index.html`.
+| Portalas | Iš kur imama | Kaip |
+|---|---|---|
+| CVbankas.lt | kategorija „Personalo valdymas“ | paprasta užklausa |
+| CVonline.lt | kategorija „Žmogiškieji ištekliai“ | paprasta užklausa (jei reikia – naršyklė) |
+| CV.lt | kategorija „Personalo valdymas / Mokymai“ | paprasta užklausa |
+| lrvalstybe.lt (valstybės tarnyba) | naujausi ~160 konkursų (tie patys, kaip „Dirbu valstybei“); miestas ir alga – iš skelbimo lentelės | paprasta užklausa |
+| uzt.lt (Užimtumo tarnyba) | paieška pagal raktinius žodžius Vilniaus m. savivaldybėje | naršyklė (Playwright), nes puslapis veikia tik su JavaScript |
+
+LinkedIn ir „Dirbu valstybei“ automatiškai nenuskaitomi: LinkedIn naudojimo taisyklės draudžia automatinį duomenų rinkimą, o „Dirbu valstybei“ saugo Cloudflare patikra nuo robotų. Jų paieškos nuorodos rodomos puslapio viršuje (`external_links` faile `config.yaml`).
+
+1. Perskaitomos sąrašo kortelės: pavadinimas, įmonė, atlyginimas (ir ar jis bruto, ar neto), vieta, skelbimo amžius, galiojimo data.
+2. Netinkami atmetami iš karto pagal kortelę: pavadinimas, vieta, atlyginimas, anoniminė įmonė („Įmonės pavadinimas paslėptas“, „CVB klientas“ ir pan.).
+3. Tinkami nauji skelbimai atidaromi: aprašymas, įmonės veikla, reikalavimai, žymės (vokiečių k., nuotolinis), AI santrauka.
+4. Skelbimai, kurių nebėra sąraše, kas `recheck_after_hours` valandų patikrinami atskirai. Jei puslapis grąžina 404, nukreipia kitur, praėjusi galiojimo data ar parašyta, kad skelbimas nebegalioja, skelbimas pašalinamas. Jei portalas tą valandą neveikė ar blokavo, jo skelbimai **nepašalinami**.
+5. Pakeitus `config.yaml`, visi skelbimai įvertinami iš naujo.
+
+Failai: `docs/data/jobs.json` – rodomi skelbimai, `state/state.json` – atmestų skelbimų sąrašas (kad jie nebūtų atidaromi kas valandą).
 
 ## Galimos problemos
 

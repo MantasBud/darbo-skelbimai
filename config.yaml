@@ -1,51 +1,55 @@
 # ============================================================
 #  Darbo skelbimų paieškos nustatymai
-#  Pakeitus šį failą GitHub'e, paieška paleidžiama iš karto.
+#  Pakeitus šį failą GitHub'e, paieška paleidžiama iš karto ir visi
+#  skelbimai įvertinami iš naujo pagal naujus nustatymus.
 # ============================================================
 
 timezone: Europe/Vilnius
 
-# Paieškos frazės portalų paieškai (CVbankas, CVonline). Kuo daugiau frazių, tuo ilgiau trunka paleidimas.
-queries:
-  - "personalo"
-  - "HR"
-  - "atrankos"
-  - "recruiter"
-  - "talent acquisition"
-  - "headhunter"
-  - "Personal Deutsch"
-
 # Reikalavimai. Žodžiai lyginami be raidžių dydžio ir be lietuviškų raidžių skirtumų,
-# ieškoma žodžio PRADŽIOS: "atrank" tiks žodžiams "atrankos", "atrankų"; "hr" netiks "chrome".
+# ieškoma žodžio PRADŽIOS: "atrank" tinka žodžiams "atrankos", "atrankų"; "hr" netinka "chrome".
 filters:
   # Darbo pobūdis – bent vienas iš šių žodžių turi būti skelbimo PAVADINIME
   title_include_any:
     - "hr"
-    - "personal"          # personalo, personalas, Personalberater, Personalreferent
+    - "personal"          # personalo, personalas, Personalberater
     - "atrank"            # atrankos specialistas, atrankų konsultantas
     - "recruit"           # recruiter, recruitment
-    - "talent"            # talent acquisition, talent partner
+    - "talent"            # talentų pritraukimo, talent acquisition, talent partner
     - "headhunt"
     - "head hunt"
     - "sourc"             # sourcer, sourcing
-    - "people"            # people partner, people & culture
+    - "people"            # people partner, head of people
     - "zmogiskuju istekl" # žmogiškųjų išteklių
     - "idarbin"           # įdarbinimo
     - "darbuotoju paiesk" # darbuotojų paieškos
-    - "karjeros konsult"
+    - "darbuotoju pritrauk"
+    - "employer brand"
   title_exclude_any:
-    - "praktik"           # praktika, praktikantas
+    - "praktik"           # praktika, praktikantas, praktikantė
+    - "intern"
     - "stazuot"
   include_any: []
   include_all: []
   exclude_any: []
-  # Vieta: Vilnius ARBA nuotolinis darbas
+  # Vieta: Vilnius ARBA nuotolinis darbas (tikrinama sąrašo kortelėje)
   cities:
-    - "vilni"             # Vilnius, Vilniuje, Vilniaus
+    - "vilni"             # Vilnius, Vilniuje, Vilniaus miesto
     - "nuotol"            # nuotolinis, nuotoliu
     - "remote"
+    - "namuose"           # CVbankas: „Darbas namuose“
   min_net_salary: 1800          # EUR/mėn. Į RANKAS. Bruto sumos perskaičiuojamos pagal 2026 m. mokesčius.
   allow_missing_salary: false   # true – rodyti ir skelbimus be nurodyto atlyginimo
+  require_company: true         # false – rodyti ir anoniminius skelbimus (be įmonės pavadinimo)
+  anonymous_company_markers:    # taip žymimi skelbimai, kuriuose įmonė paslėpta
+    - "pavadinimas paslept"     # CVbankas: „Įmonės pavadinimas paslėptas“
+    - "cvb klientas"
+    - "cv-online klientas"
+    - "cv online klientas"
+    - "cv.lt klientas"
+    - "konfidencial"
+    - "anonim"
+    - "confidential"
 
 # Prioritetai: skelbimai su šiomis žymėmis rodomi sąrašo viršuje ir pažymimi kortelėje.
 # Tvarka svarbi: pirmoji žymė svarbiausia.
@@ -53,50 +57,77 @@ priority_flags:
   "Vokiečių k.": ["vokieciu", "german", "deutsch"]
   "Nuotolinis": ["nuotol", "remote", "home office", "is namu", "hibrid", "hybrid"]
 
-# Ribos, kad neapkrautume portalų
-max_pages_per_query: 3
-max_new_details_per_run: 120
-recheck_after_hours: 6
-max_rechecks_per_run: 150
+# Ribos
+max_new_details_per_run: 60     # kiek naujų skelbimų atidaryti per vieną paleidimą
+recheck_after_hours: 6          # kas kiek valandų tikrinti, ar dingęs iš sąrašo skelbimas dar aktyvus
+max_rechecks_per_run: 100
 request_delay_sec: 1.5
 archive_max_age_days: 60
 
 # AI santrauka (nebūtina): įdėkite GitHub secret ANTHROPIC_API_KEY.
-# Su ja tiksliau nustatomas atlyginimas, ar jis bruto/neto, įmonės veikla ir reikalavimai.
 ai_summary:
   enabled: true
   model: "claude-haiku-5-5"
 
-# Portalai. {q} – paieškos frazė, {page} – puslapio nr. (nuo 1), {offset} – poslinkis.
+# Papildomos nuorodos puslapio viršuje – portalai, kurių automatiškai nenuskaitome
+# (LinkedIn draudžia automatinį duomenų rinkimą, „Dirbu valstybei“ saugo Cloudflare patikra).
+external_links:
+  - title: "LinkedIn: HR / Recruiter, Vilnius (24 val.)"
+    url: "https://www.linkedin.com/jobs/search/?keywords=HR%20OR%20recruiter%20OR%20%22talent%20acquisition%22&location=Vilnius%2C%20Lithuania&f_TPR=r86400"
+  - title: "LinkedIn: HR su vokiečių k., Lietuva"
+    url: "https://www.linkedin.com/jobs/search/?keywords=%28HR%20OR%20recruiter%29%20German&location=Lithuania"
+  - title: "LinkedIn: HR nuotoliniu būdu, Lietuva"
+    url: "https://www.linkedin.com/jobs/search/?keywords=HR%20OR%20recruiter&location=Lithuania&f_WT=2"
+  - title: "Dirbu valstybei: visi konkursai"
+    url: "https://dirbuvalstybei.vva.lt/"
+
+queries: []   # naudojama tik jei kuris nors list_urls turi {q}
+
+# Portalai. Skriptas skaito KATEGORIJOS sąrašą ir iš kortelių paima pavadinimą, įmonę,
+# atlyginimą, vietą ir skelbimo amžių.
+#   list_urls    – sąrašo adresai; {page} – puslapio nr. nuo 1, {offset} – poslinkis
+#   card_tag     – HTML elementas, kuriame yra viena skelbimo kortelė
+#   link_pattern – skelbimo nuorodos šablonas; 1-oji grupė – skelbimo ID
+#   render       – auto (jei reikia, atidaroma naršyklėje) / always / never
+#   default_salary_type – bruto/neto, jei kortelėje nenurodyta
 sources:
   cvbankas:
     enabled: true
-    base: "https://www.cvbankas.lt"
-    search_url: "https://www.cvbankas.lt/?keyw={q}&page={page}"
-    link_pattern: '(https://www\.cvbankas\.lt/[a-z0-9\-]+/1-(\d+))'
+    list_urls: ["https://www.cvbankas.lt/darbo-pasiulymai-personalo-specialistams?page={page}"]
+    max_pages: 5
+    card_tag: article
+    link_pattern: 'cvbankas\.lt/[^"?#]+/1-(\d+)'
   cvonline:
     enabled: true
-    base: "https://www.cvonline.lt"
-    search_url: "https://www.cvonline.lt/lt/search?limit=30&offset={offset}&keywords%5B0%5D={q}"
-    page_size: 30
-    link_pattern: '((?:https://www\.cvonline\.lt)?/lt/vacancy/(\d+)(?:/[a-z0-9\-]+){0,2})'
-  # Šie du portalai peržiūrimi kitaip: atidaromas NAUJAUSIŲ skelbimų sąrašas (list_url)
-  # ir paliekami tie, kurių pavadinime yra filters.title_include_any žodis.
+    list_urls: ["https://www.cvonline.lt/lt/search-landing/darbas-personalo-srityje"]
+    max_pages: 1
+    card_tag: li
+    link_pattern: '/vacancy/(\d+)'
+    default_salary_type: bruto
   cvlt:
     enabled: true
-    base: "https://www.cv.lt"
-    list_url: "https://www.cv.lt/jobs?page={page}"
-    max_pages: 5
-    link_pattern: auto
+    list_urls: ["https://www.cv.lt/personalo-valdymas-mokymai-darbai?start={offset}"]
+    page_size: 25
+    max_pages: 3
+    card_tag: article
+    link_pattern: 'cv\.lt/[a-z0-9-]+-(\d{6,})$'
+  valstybe:
+    enabled: true                # valstybės tarnybos konkursai (tie patys, kaip „Dirbu valstybei“)
+    list_urls: ["https://lrvalstybe.lt/darbas-valstybes-tarnyboje?page={page}"]
+    max_pages: 8                 # ~160 naujausių konkursų; sąrašas surikiuotas pagal datą
+    card_parent_levels: 2        # kortelė neturi savo žymos – imamas nuorodos tėvinis elementas
+    card_has_location: false     # miestas tikrinamas skelbimo puslapyje („Darbo vieta (miestas)“)
+    link_pattern: 'lrvalstybe\.lt/darbas-valstybes-tarnyboje/[^/?#]+-(\d+)$'
+    skip_strings: ["Institucija:"]
+    default_salary_type: bruto
   uzt:
     enabled: true
-    base: "https://uzt.lt"
-    list_url: "https://uzt.lt/laisvos-darbo-vietos/436?page={page}"
-    max_pages: 8
-    link_pattern: '((?:https://(?:www\.)?uzt\.lt)?/laisvos-darbo-vietos/\d+/skelbimas/(DV-[0-9A-Za-z-]+))'
-  cvmarket:
-    enabled: false
-    base: "https://www.cvmarket.lt"
-    search_url: "https://www.cvmarket.lt/joboffers.php?keyword={q}&start={offset}"
-    page_size: 30
-    link_pattern: '((?:https://www\.cvmarket\.lt)?/[a-z0-9\-]+/[a-z0-9\-]+/(\d{6,}))'
+    type: uzt                    # Užimtumo tarnyba: paieška pagal raktinius žodžius
+    render: always               # puslapis veikia tik su JavaScript
+    keywords: ["personalo", "atrankų", "atrankos", "talentų", "HR", "recruiter"]
+    municipality_codes: ["13"]   # 13 = Vilniaus miesto savivaldybė
+    max_pages: 3
+    card_tag: a
+    link_pattern: '/skelbimas/([0-9a-f-]{36})'
+    skip_strings: ["apartment"]
+    default_salary_type: bruto   # uzt.lt rodo sumas neatskaičius mokesčių
