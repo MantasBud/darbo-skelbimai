@@ -1,1 +1,118 @@
-{"updated_at": null, "queries": [], "sources_ok": [], "jobs": []}
+{
+ "updated_at": "2026-12-17T16:44:53+00:00",
+ "timezone": "Europe/Vilnius",
+ "queries": [
+  "personalo",
+  "HR",
+  "atrankos",
+  "recruiter",
+  "talent acquisition",
+  "headhunter",
+  "Personal Deutsch"
+ ],
+ "sources_ok": [
+  "cvbankas"
+ ],
+ "priority_flags": [
+  "Vokiečių k.",
+  "Nuotolinis"
+ ],
+ "jobs": [
+  {
+   "url": "https://www.cvbankas.lt/vairuotoju-paieskos-specialiste-as-atranka-ir-socialiniai-tinklai-vilniuje/1-13982418",
+   "title": "Vairuotojų paieškos specialistė (-as) – atranka ir socialiniai tinklai",
+   "company": null,
+   "city": null,
+   "posted_at": null,
+   "valid_through": null,
+   "employment_type": null,
+   "company_activity": "Darbą stabilioje tarptautinės grupės įmonėje;",
+   "requirements": [
+    "Tikimės, kad Tu:",
+    "Turi patirties personalo atrankų srityje;",
+    "Patirtis transporto sektoriuje būtų didelis privalumas;",
+    "Moki rusų kalbą;",
+    "Anglų kalbos žinios būtų privalumas;",
+    "Esi energingas (-a), iniciatyvus (-i) ir pozityvus (-i);"
+   ],
+   "salary_min": 1800.0,
+   "salary_max": 2300.0,
+   "salary_period": "mėn.",
+   "salary_type": "neto",
+   "id": "cvbankas:13982418",
+   "source": "cvbankas",
+   "net_min": 1800.0,
+   "net_max": 2300.0,
+   "net_estimated": false,
+   "summary": null,
+   "flags": [],
+   "first_seen": "2026-12-17T16:44:53+00:00",
+   "last_seen": "2026-12-17T16:44:53+00:00",
+   "last_checked": "2026-12-17T16:44:53+00:00"
+  },
+  {
+   "url": "https://www.cvbankas.lt/vairuotoju-atranku-specialiste-as-tentiniai-vilkikai-autoveziai-vilniuje/1-14104693",
+   "title": "VAIRUOTOJŲ ATRANKŲ SPECIALISTĖ (-as) (Tentiniai vilkikai, autovežiai)",
+   "company": null,
+   "city": null,
+   "posted_at": null,
+   "valid_through": null,
+   "employment_type": null,
+   "company_activity": "Profesinį tobulėjimą ir karjeros galimybes įmonių grupėje.",
+   "requirements": [
+    "Patirtis personalo atrankų ar žmogiškųjų išteklių srityje, logistikos sektoriuje dirbant su trečiųjų šalių vairuotojų atrankomis;",
+    "Rusų ir anglų kalbų mokėjimas būtinas;",
+    "Sugebėjimas savarankiškai planuoti ir įgyvendinti atrankos procesus;",
+    "Puikūs bendravimo ir derybų įgūdžiai;",
+    "Geri darbo kompiuteriu įgūdžiai.",
+    "Įmonė siūlo"
+   ],
+   "salary_min": 2076.0,
+   "salary_max": 2261.0,
+   "salary_period": "mėn.",
+   "salary_type": "neto",
+   "id": "cvbankas:14104693",
+   "source": "cvbankas",
+   "net_min": 2076.0,
+   "net_max": 2261.0,
+   "net_estimated": false,
+   "summary": null,
+   "flags": [],
+   "first_seen": "2026-12-17T16:44:53+00:00",
+   "last_seen": "2026-12-17T16:44:53+00:00",
+   "last_checked": "2026-12-17T16:44:53+00:00"
+  },
+  {
+   "url": "https://www.cvbankas.lt/vairuotoju-atranku-specialiste-as-tentiniai-vilkikai-autoveziai-vilniuje/1-14201292",
+   "title": "VAIRUOTOJŲ ATRANKŲ SPECIALISTĖ (-AS) (TENTINIAI VILKIKAI, AUTOVEŽIAI",
+   "company": null,
+   "city": null,
+   "posted_at": null,
+   "valid_through": null,
+   "employment_type": null,
+   "company_activity": "Tai daugiau nei 20 metų tarptautiniu mastu veikianti transporto paslaugų įmonė, kurios pagrindinė veiklos sritis yra naujų bei naudotų automobilių transportavimas autovežiais ir krovinių pervežimas vilkikais Europoje.",
+   "requirements": [
+    "Vykdote vairuotojų atrankas parenkant įvairius vairuotojų pritraukimo kanalus (CV portalai, Facebook, rekomendacijos ir kt.);",
+    "Nuolat ieškote ir bandote naujus atrankos kanalus bei atliekate jų efektyvumo stebėjimą;",
+    "Savalaikiai reaguojate į rinkos pokyčius, derinate reikalavimus ieškomai pareigybei;",
+    "Sekate ir užtikrinate, kad patvirtintų kandidatų skaičius atitiktų įmonės poreikius;",
+    "Žinote kriterijus, keliamus vairuotojams, gebate išsamiai atsakyti į kandidatų klausimus apie darbo sąlygas ir priėmimo procesą įmonėje;",
+    "Užtikrinate dokumentų, susijusių su užsieniečių įdarbinimu/išdarbinimu, rengimą ir jų teikimą Užimtumo tarnybai bei Migracijos departamentui;"
+   ],
+   "salary_min": 3300.0,
+   "salary_max": 4200.0,
+   "salary_period": "mėn.",
+   "salary_type": "bruto",
+   "id": "cvbankas:14201292",
+   "source": "cvbankas",
+   "net_min": 1996,
+   "net_max": 2541,
+   "net_estimated": true,
+   "summary": null,
+   "flags": [],
+   "first_seen": "2026-12-17T16:44:53+00:00",
+   "last_seen": "2026-12-17T16:44:53+00:00",
+   "last_checked": "2026-12-17T16:44:53+00:00"
+  }
+ ]
+}
