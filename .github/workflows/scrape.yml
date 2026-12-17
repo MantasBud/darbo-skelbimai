@@ -20,7 +20,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -34,6 +34,9 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Naršyklė JavaScript puslapiams (uzt.lt)
+        run: python -m playwright install --with-deps chromium
+
       - name: Paieška
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -43,7 +46,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/jobs.json state/rejected.json
+          git add -A docs/data state
           git diff --cached --quiet || git commit -m "Skelbimai $(date -u +'%Y-%m-%d %H:%M') UTC"
           git pull --rebase --autostash || true
           git push
