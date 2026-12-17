@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darbo skelbimai</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1b; --muted: #6b6a65; --line: #e4e2db;
+    --accent: #1f5f8b; --accent-soft: #e6eff6; --good: #2f7d4f; --good-soft: #e5f3ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151515; --card:#1f1f1f; --ink:#ecebe6; --muted:#9c9a93; --line:#2f2f2d;
+            --accent:#7fb5dc; --accent-soft:#1e2d38; --good:#7cc79a; --good-soft:#1d3226; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { max-width: 980px; margin: 0 auto; padding: 28px 20px 8px; }
+  h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.01em; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .bar { max-width: 980px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 12px;
+         flex-wrap: wrap; align-items: center; position: sticky; top: 0; background: var(--bg); z-index: 2;
+         border-bottom: 1px solid var(--line); }
+  .tabs { display: flex; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .tab { border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 7px;
+         font: inherit; font-weight: 600; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--accent); color: #fff; }
+  .tab .n { font-weight: 500; opacity: .8; margin-left: 4px; }
+  input[type=search] { flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--line);
+         border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; }
+  main { max-width: 980px; margin: 0 auto; padding: 8px 20px 60px; }
+  .day { margin: 22px 0 8px; font-size: 13px; font-weight: 700; text-transform: uppercase;
+         letter-spacing: .06em; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 10px 0;
+          display: grid; grid-template-columns: 1fr auto; gap: 6px 18px; align-items: center; }
+  .card.prio { border-left: 4px solid var(--accent); }
+  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+         padding: 9px 16px; border-radius: 9px; white-space: nowrap; font-size: 14px; }
+  .btn:hover { filter: brightness(1.1); }
+  .net { font-size: 18px; font-weight: 750; color: var(--good); margin-top: 4px; }
+  .net.none { color: var(--muted); font-size: 14px; font-weight: 500; }
+  .net small { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .flag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-right: 6px; }
+  details { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+  details summary { cursor: pointer; width: max-content; }
+  .top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+  .title { font-size: 17px; font-weight: 650; margin: 0; }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { color: var(--accent); text-decoration: underline; }
+  .company { color: var(--muted); margin-top: 2px; }
+  .company b { color: var(--ink); font-weight: 600; }
+  .salary { white-space: nowrap; font-weight: 700; color: var(--good); background: var(--good-soft);
+            padding: 4px 10px; border-radius: 8px; font-size: 14px; }
+  .salary.none { color: var(--muted); background: transparent; border: 1px dashed var(--line); font-weight: 500; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 12px 0 0; font-size: 14px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  ul.req { margin: 0; padding-left: 18px; }
+  .summary { margin: 10px 0 0; font-size: 14px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .empty { text-align: center; color: var(--muted); padding: 48px 0; }
+  @media (max-width: 600px) { .card { grid-template-columns: 1fr; } .btn { text-align: center; }
+    dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Darbo skelbimai</h1>
+  <div class="meta" id="meta">Kraunama…</div>
+</header>
+<div class="bar">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="today" aria-selected="true">Šiandien <span class="n" id="n-today"></span></button>
+    <button class="tab" role="tab" data-tab="archive" aria-selected="false">Archyvas <span class="n" id="n-archive"></span></button>
+  </div>
+  <input type="search" id="q" placeholder="Filtruoti: pozicija, įmonė, miestas…">
+</div>
+<main id="list"></main>
+
+<script>
+const TZ = "Europe/Vilnius";
+let DATA = { jobs: [] }, TAB = "today";
+
+const dayKey = d => new Intl.DateTimeFormat("sv-SE", { timeZone: TZ }).format(new Date(d)); // YYYY-MM-DD
+const today = () => dayKey(Date.now());
+const fmtDay = k => new Intl.DateTimeFormat("lt-LT", { timeZone: TZ, weekday: "long", month: "long", day: "numeric" })
+  .format(new Date(k + "T12:00:00Z"));
+const fmtTime = d => new Intl.DateTimeFormat("lt-LT", { timeZone: TZ, dateStyle: "medium", timeStyle: "short" }).format(new Date(d));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const norm = s => String(s ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const jobDay = j => dayKey(j.posted_at && j.posted_at < j.first_seen ? j.posted_at : j.first_seen);
+const SOURCES = { cvbankas: "CVbankas.lt", cvonline: "CVonline.lt", cvmarket: "CVmarket.lt",
+                  cvlt: "CV.lt", uzt: "Užimtumo tarnyba" };
+
+function netSalary(j) {
+  const n = v => Math.round(v).toLocaleString("lt-LT");
+  const a = j.net_min, b = j.net_max;
+  if (!a && !b) return `<div class="net none">Atlyginimas nenurodytas</div>`;
+  const range = a && b && a !== b ? `${n(a)}–${n(b)}` : (a ? n(a) : `iki ${n(b)}`);
+  const note = j.net_estimated ? `<small title="Skelbime nurodyta suma neatskaičius mokesčių – perskaičiuota pagal 2026 m. tarifus">≈ apskaičiuota iš bruto</small>` : "";
+  return `<div class="net">${range} € į rankas${note}</div>`;
+}
+
+function card(j) {
+  const rows = [];
+  if (j.company) rows.push(["Įmonė", esc(j.company)]);
+  if (j.company_activity) rows.push(["Įmonės veikla", esc(j.company_activity)]);
+  if (j.city) rows.push(["Vieta", esc(j.city)]);
+  if (j.summary) rows.push(["Santrauka", esc(j.summary)]);
+  if (j.requirements?.length) rows.push(["Reikalavimai", `<ul class="req">${j.requirements.map(r => `<li>${esc(r)}</li>`).join("")}</ul>`]);
+  rows.push(["Šaltinis", esc((SOURCES[j.source] || j.source) + " · rasta " + fmtTime(j.first_seen))]);
+  const flags = (j.flags || []).map(f => `<span class="flag">${esc(f)}</span>`).join("");
+  return `<article class="card${(j.flags || []).length ? " prio" : ""}">
+    <div>
+      ${flags ? `<div>${flags}</div>` : ""}
+      <h2 class="title">${esc(j.title || "Be pavadinimo")}</h2>
+      ${netSalary(j)}
+    </div>
+    <a class="btn" href="${esc(j.url)}" target="_blank" rel="noopener">Atidaryti skelbimą →</a>
+    <details><summary>Daugiau informacijos</summary><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></details>
+  </article>`;
+}
+
+function prio(j) {  // mažesnis = svarbesnis; pirmoji žymė svarbiausia
+  const order = DATA.priority_flags || [];
+  let score = 0;
+  (j.flags || []).forEach(f => { const i = order.indexOf(f); if (i >= 0) score += 2 ** (order.length - i); });
+  return -score;
+}
+
+function render() {
+  const t = today(), q = norm(document.getElementById("q").value.trim());
+  const match = j => !q || norm([j.title, j.company, j.city, j.company_activity, j.summary, (j.requirements||[]).join(" ")].join(" ")).includes(q);
+  const todays = DATA.jobs.filter(j => jobDay(j) === t);
+  const archive = DATA.jobs.filter(j => jobDay(j) !== t);
+  document.getElementById("n-today").textContent = todays.length;
+  document.getElementById("n-archive").textContent = archive.length;
+  const list = (TAB === "today" ? todays : archive).filter(match);
+  const el = document.getElementById("list");
+  if (!list.length) {
+    el.innerHTML = `<div class="empty">${TAB === "today" ? "Šiandien naujų tinkamų skelbimų dar nerasta." : "Archyvas tuščias."}</div>`;
+    return;
+  }
+  const groups = {};
+  list.forEach(j => (groups[jobDay(j)] ||= []).push(j));
+  el.innerHTML = Object.keys(groups).sort().reverse()
+    .map(k => `<div class="day">${fmtDay(k)} · ${groups[k].length}</div>` +
+      groups[k].sort((a, b) => prio(a) - prio(b) || (b.first_seen > a.first_seen ? 1 : -1)).map(card).join("")).join("");
+}
+
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+  TAB = b.dataset.tab;
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === b));
+  render();
+}));
+document.getElementById("q").addEventListener("input", render);
+
+async function load() {
+  try {
+    const r = await fetch("data/jobs.json?t=" + Date.now(), { cache: "no-store" });
+    DATA = await r.json();
+    const src = (DATA.sources_ok || []).map(s => SOURCES[s] || s).join(", ") || "—";
+    document.getElementById("meta").textContent =
+      `Atnaujinta ${DATA.updated_at ? fmtTime(DATA.updated_at) : "—"} · Paieška: ${(DATA.queries || []).join(", ")} · Šaltiniai: ${src}`;
+  } catch (e) {
+    document.getElementById("meta").textContent = "Nepavyko įkelti duomenų.";
+  }
+  render();
+}
+load();
+setInterval(load, 10 * 60 * 1000); // atnaujina atvirą puslapį kas 10 min.
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+# ============================================================
+#  Darbo skelbimų paieškos nustatymai
+#  Pakeitus šį failą GitHub'e, paieška paleidžiama iš karto.
+# ============================================================
+
+timezone: Europe/Vilnius
+
+# Paieškos frazės portalų paieškai (CVbankas, CVonline). Kuo daugiau frazių, tuo ilgiau trunka paleidimas.
+queries:
+  - "personalo"
+  - "HR"
+  - "atrankos"
+  - "recruiter"
+  - "talent acquisition"
+  - "headhunter"
+  - "Personal Deutsch"
+
+# Reikalavimai. Žodžiai lyginami be raidžių dydžio ir be lietuviškų raidžių skirtumų,
+# ieškoma žodžio PRADŽIOS: "atrank" tiks žodžiams "atrankos", "atrankų"; "hr" netiks "chrome".
+filters:
+  # Darbo pobūdis – bent vienas iš šių žodžių turi būti skelbimo PAVADINIME
+  title_include_any:
+    - "hr"
+    - "personal"          # personalo, personalas, Personalberater, Personalreferent
+    - "atrank"            # atrankos specialistas, atrankų konsultantas
+    - "recruit"           # recruiter, recruitment
+    - "talent"            # talent acquisition, talent partner
+    - "headhunt"
+    - "head hunt"
+    - "sourc"             # sourcer, sourcing
+    - "people"            # people partner, people & culture
+    - "zmogiskuju istekl" # žmogiškųjų išteklių
+    - "idarbin"           # įdarbinimo
+    - "darbuotoju paiesk" # darbuotojų paieškos
+    - "karjeros konsult"
+  title_exclude_any:
+    - "praktik"           # praktika, praktikantas
+    - "stazuot"
+  include_any: []
+  include_all: []
+  exclude_any: []
+  # Vieta: Vilnius ARBA nuotolinis darbas
+  cities:
+    - "vilni"             # Vilnius, Vilniuje, Vilniaus
+    - "nuotol"            # nuotolinis, nuotoliu
+    - "remote"
+  min_net_salary: 1800          # EUR/mėn. Į RANKAS. Bruto sumos perskaičiuojamos pagal 2026 m. mokesčius.
+  allow_missing_salary: false   # true – rodyti ir skelbimus be nurodyto atlyginimo
+
+# Prioritetai: skelbimai su šiomis žymėmis rodomi sąrašo viršuje ir pažymimi kortelėje.
+# Tvarka svarbi: pirmoji žymė svarbiausia.
+priority_flags:
+  "Vokiečių k.": ["vokieciu", "german", "deutsch"]
+  "Nuotolinis": ["nuotol", "remote", "home office", "is namu", "hibrid", "hybrid"]
+
+# Ribos, kad neapkrautume portalų
+max_pages_per_query: 3
+max_new_details_per_run: 120
+recheck_after_hours: 6
+max_rechecks_per_run: 150
+request_delay_sec: 1.5
+archive_max_age_days: 60
+
+# AI santrauka (nebūtina): įdėkite GitHub secret ANTHROPIC_API_KEY.
+# Su ja tiksliau nustatomas atlyginimas, ar jis bruto/neto, įmonės veikla ir reikalavimai.
+ai_summary:
+  enabled: true
+  model: "claude-haiku-5-5"
+
+# Portalai. {q} – paieškos frazė, {page} – puslapio nr. (nuo 1), {offset} – poslinkis.
+sources:
+  cvbankas:
+    enabled: true
+    base: "https://www.cvbankas.lt"
+    search_url: "https://www.cvbankas.lt/?keyw={q}&page={page}"
+    link_pattern: '(https://www\.cvbankas\.lt/[a-z0-9\-]+/1-(\d+))'
+  cvonline:
+    enabled: true
+    base: "https://www.cvonline.lt"
+    search_url: "https://www.cvonline.lt/lt/search?limit=30&offset={offset}&keywords%5B0%5D={q}"
+    page_size: 30
+    link_pattern: '((?:https://www\.cvonline\.lt)?/lt/vacancy/(\d+)(?:/[a-z0-9\-]+){0,2})'
+  # Šie du portalai peržiūrimi kitaip: atidaromas NAUJAUSIŲ skelbimų sąrašas (list_url)
+  # ir paliekami tie, kurių pavadinime yra filters.title_include_any žodis.
+  cvlt:
+    enabled: true
+    base: "https://www.cv.lt"
+    list_url: "https://www.cv.lt/jobs?page={page}"
+    max_pages: 5
+    link_pattern: auto
+  uzt:
+    enabled: true
+    base: "https://uzt.lt"
+    list_url: "https://uzt.lt/laisvos-darbo-vietos/436?page={page}"
+    max_pages: 8
+    link_pattern: '((?:https://(?:www\.)?uzt\.lt)?/laisvos-darbo-vietos/\d+/skelbimas/(DV-[0-9A-Za-z-]+))'
+  cvmarket:
+    enabled: false
+    base: "https://www.cvmarket.lt"
+    search_url: "https://www.cvmarket.lt/joboffers.php?keyword={q}&start={offset}"
+    page_size: 30
+    link_pattern: '((?:https://www\.cvmarket\.lt)?/[a-z0-9\-]+/[a-z0-9\-]+/(\d{6,}))'
