@@ -869,7 +869,8 @@ def main():
         "sources_enabled": [n for n, s in srcs.items() if s.get("enabled")],
         "priority_flags": list((cfg.get("priority_flags") or {}).keys()),
         "min_net_salary": flt.get("min_net_salary"),
-        "external_links": cfg.get("external_links") or [], "jobs": out,
+        "external_links": cfg.get("external_links") or [],
+        "goatcounter": ((cfg.get("goatcounter") or {}).get("code") or "").strip(), "jobs": out,
     })
     save_json(STATE_PATH, {"config_hash": cfg_hash, "rejected": rejected})
     (ROOT / "state" / "rejected.json").unlink(missing_ok=True)  # senos versijos failas

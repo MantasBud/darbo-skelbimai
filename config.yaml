@@ -69,6 +69,13 @@ ai_summary:
   enabled: true
   model: "claude-haiku-5-5"
 
+# Lankomumo statistika (GoatCounter). Įrašykite savo kodą – tai jūsų GoatCounter adreso pradžia:
+# jei skydelis https://mantas-darbai.goatcounter.com, kodas yra "mantas-darbai".
+# Žurnalui GitHub'e dar reikia secret GOATCOUNTER_TOKEN (žr. README).
+goatcounter:
+  code: "mantasbud"
+  days: 35          # kiek paskutinių dienų atnaujinti kiekvieno paleidimo metu
+
 # Papildomos nuorodos puslapio viršuje – portalai, kurių automatiškai nenuskaitome
 # (LinkedIn draudžia automatinį duomenų rinkimą, „Dirbu valstybei“ saugo Cloudflare patikra).
 external_links:
