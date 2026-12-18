@@ -170,6 +170,13 @@ async function load() {
     document.getElementById("meta").textContent =
       `Atnaujinta ${DATA.updated_at ? fmtTime(DATA.updated_at) : "—"} · Šaltiniai: ${src}` +
       (DATA.min_net_salary ? ` · Nuo ${DATA.min_net_salary} € į rankas` : "");
+    if (DATA.goatcounter && !window.__gc) {  // lankomumo skaitiklis (be slapukų)
+      window.__gc = true;
+      const sc = document.createElement("script");
+      sc.async = true; sc.src = "https://gc.zgo.at/count.js";
+      sc.dataset.goatcounter = `https://${DATA.goatcounter}.goatcounter.com/count`;
+      document.body.appendChild(sc);
+    }
     const links = DATA.external_links || [];
     document.getElementById("links").innerHTML = links.length
       ? "Taip pat peržiūrėkite: " + links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ↗</a>`).join("")
