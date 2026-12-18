@@ -6,7 +6,7 @@ on:
   workflow_dispatch:          # galima paleisti rankiniu būdu (Actions → Run workflow)
   push:
     branches: [main]
-    paths: ["config.yaml", "scraper.py", "docs/index.html"]
+    paths: ["config.yaml", "scraper.py", "stats_export.py", "docs/index.html"]
 
 permissions:
   contents: write
@@ -42,11 +42,18 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python scraper.py
 
+      - name: Lankomumo statistika (GoatCounter)
+        continue-on-error: true
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python stats_export.py
+
       - name: Išsaugoti duomenis repozitorijoje
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A docs/data state
+          if [ -d stats ]; then git add -A stats; fi
           git diff --cached --quiet || git commit -m "Skelbimai $(date -u +'%Y-%m-%d %H:%M') UTC"
           git pull --rebase --autostash || true
           git push
