@@ -1,6 +1,6 @@
 # Puslapio lankomumas
 
-Atnaujinta: 2026-12-27 21:36 (Vilniaus laiku). Šaltinis: GoatCounter ([išsamus skydelis](https://mantasbud.goatcounter.com)).
+Atnaujinta: 2026-12-28 01:42 (Vilniaus laiku). Šaltinis: GoatCounter ([išsamus skydelis](https://mantasbud.goatcounter.com)).
 
 | Laikotarpis | Lankytojai |
 |---|---|
@@ -17,6 +17,7 @@ Paskutinį kartą atidaryta: **2026-12-18**
 
 | Data | Lankytojai | Valandos |
 |---|---|---|
+| 2026-12-28 | 0 | — |
 | 2026-12-27 | 0 | — |
 | 2026-12-26 | 0 | — |
 | 2026-12-25 | 0 | — |
