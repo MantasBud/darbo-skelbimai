@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T01:54:32+00:00",
+ "updated_at": "2027-01-02T08:58:52+00:00",
  "timezone": "Europe/Vilnius",
  "sources_ok": [
   "cvbankas",
@@ -70,8 +70,8 @@
    "posted_at": "2026-12-11T03:42:05+00:00",
    "valid_through": null,
    "first_seen": "2027-01-01T03:42:05+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -96,8 +96,8 @@
    "posted_at": "2026-12-30T17:21:45+00:00",
    "valid_through": "2027-01-29T19:23:44+00:00",
    "first_seen": "2026-12-30T19:21:45+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -129,8 +129,8 @@
    "posted_at": "2026-12-30T14:21:45+00:00",
    "valid_through": "2027-01-29T19:23:45+00:00",
    "first_seen": "2026-12-30T19:21:45+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -163,8 +163,8 @@
    "posted_at": "2026-12-28T08:12:11+00:00",
    "valid_through": "2027-01-27T16:14:10+00:00",
    "first_seen": "2026-12-28T16:12:11+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -198,8 +198,8 @@
    "posted_at": "2026-12-26T02:43:31+00:00",
    "valid_through": null,
    "first_seen": "2026-12-26T02:52:31+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -233,8 +233,8 @@
    "posted_at": "2026-12-26T02:42:31+00:00",
    "valid_through": null,
    "first_seen": "2026-12-26T02:52:31+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -266,8 +266,8 @@
    "posted_at": "2026-12-16T02:22:37+00:00",
    "valid_through": "2027-01-14T02:24:39+00:00",
    "first_seen": "2026-12-24T02:22:37+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -299,8 +299,8 @@
    "posted_at": "2026-12-21T15:48:45+00:00",
    "valid_through": "2027-01-20T16:50:45+00:00",
    "first_seen": "2026-12-21T16:48:45+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -332,8 +332,8 @@
    "posted_at": "2026-12-20T20:24:52+00:00",
    "valid_through": "2027-01-19T21:26:50+00:00",
    "first_seen": "2026-12-20T21:24:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -341,7 +341,7 @@
    "source": "cvonline",
    "url": "https://www.cvonline.lt/vacancy/1692928/ey/hr-reward-data-analyst",
    "title": "HR / Reward Data Analyst",
-   "company": "602",
+   "company": "619",
    "company_activity": "€ Mėnesinis bruto atlyginimas Bruto/mėn. €",
    "city": "Vilnius",
    "employment_type": null,
@@ -360,8 +360,8 @@
    "posted_at": "2026-12-18T07:57:38+00:00",
    "valid_through": "2027-01-17T23:59:00+00:00",
    "first_seen": "2026-12-18T12:57:38+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -395,8 +395,8 @@
    "posted_at": "2026-12-18T03:26:35+00:00",
    "valid_through": null,
    "first_seen": "2026-12-18T06:26:35+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -421,8 +421,8 @@
    "posted_at": "2026-12-17T12:19:52+00:00",
    "valid_through": "2027-01-16T17:20:27+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -447,8 +447,8 @@
    "posted_at": "2026-12-17T10:19:52+00:00",
    "valid_through": "2027-01-16T17:20:28+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -480,8 +480,8 @@
    "posted_at": "2026-12-14T17:19:52+00:00",
    "valid_through": "2027-01-13T17:20:31+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -506,8 +506,8 @@
    "posted_at": "2026-12-11T17:19:52+00:00",
    "valid_through": "2027-01-10T17:20:33+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -540,7 +540,7 @@
    "valid_through": "2027-01-08T17:20:37+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
    "last_seen": "2026-12-29T08:04:20+00:00",
-   "last_checked": "2027-01-01T20:46:44+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -565,8 +565,8 @@
    "posted_at": "2026-12-09T17:19:52+00:00",
    "valid_through": "2027-01-08T17:20:39+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -598,8 +598,8 @@
    "posted_at": "2026-12-09T17:19:52+00:00",
    "valid_through": "2026-12-27T17:20:40+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -624,8 +624,8 @@
    "posted_at": "2026-12-09T17:19:52+00:00",
    "valid_through": "2027-01-08T17:20:42+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -653,7 +653,7 @@
    "valid_through": "2027-01-07T17:20:45+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
    "last_seen": "2026-12-30T11:43:44+00:00",
-   "last_checked": "2027-01-01T20:46:44+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -680,8 +680,8 @@
    "posted_at": "2026-12-08T17:19:52+00:00",
    "valid_through": "2027-01-07T17:20:46+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -706,8 +706,8 @@
    "posted_at": "2026-12-07T17:19:52+00:00",
    "valid_through": "2027-01-06T17:20:49+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -733,7 +733,7 @@
    "valid_through": "2027-01-06T17:20:54+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
    "last_seen": "2026-12-31T07:50:42+00:00",
-   "last_checked": "2027-01-01T20:46:44+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -761,7 +761,7 @@
    "valid_through": "2027-01-03T17:20:55+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
    "last_seen": "2026-12-28T05:53:54+00:00",
-   "last_checked": "2027-01-01T20:46:44+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -786,8 +786,8 @@
    "posted_at": "2026-12-04T17:19:52+00:00",
    "valid_through": "2027-01-03T17:20:57+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -822,7 +822,7 @@
    "valid_through": "2027-01-03T17:20:58+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
    "last_seen": "2026-12-21T07:07:01+00:00",
-   "last_checked": "2027-01-01T20:46:44+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -847,43 +847,8 @@
    "posted_at": "2026-12-04T17:19:52+00:00",
    "valid_through": "2027-01-03T17:21:00+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
-   "ai": null
-  },
-  {
-   "id": "cvbankas:14196058",
-   "source": "cvbankas",
-   "url": "https://www.cvbankas.lt/personalo-vadybininkas-e-vilniuje/1-14196058",
-   "title": "PERSONALO VADYBININKAS (-Ė)",
-   "company": "RETAL GROUP",
-   "company_activity": "RETAL grupė kuria ir gamina auštos kokybės polietileno tereftalato (PET) pakuočių sprendimus daugiau nei 20 metų ir nuolat investuoja į technologinį gamybos procesų tobulinimą. 22 visame pasaulyje veikiančiose RETAL gamyklose gaminama produkcija realizuojama daugiau nei 50-yje šalių Europoje, Azijoje ir Amerikoje.",
-   "city": "Vilniuje",
-   "employment_type": null,
-   "salary_min": 3200.0,
-   "salary_max": 3800.0,
-   "salary_period": "mėn.",
-   "salary_type": "bruto",
-   "net_min": 1936,
-   "net_max": 2299,
-   "net_estimated": true,
-   "requirements": [
-    "Bent 3 metų profesinės patirties HR srityje.",
-    "Aukštojo išsilavinimo personalo valdymo, psichologijos, teisės, ekonomikos, verslo vadybos, finansų ar kitoje susijusioje srityje.",
-    "Gero pagrindinių HR procesų išmanymo ir supratimo, kaip jie susiję su verslo rezultatais.",
-    "Pažangių MS Office įgūdžių ir analitinio mąstymo.",
-    "Gebėjimo sisteminti informaciją, pastebėti tendencijas, identifikuoti neatitikimus ir analizuoti jų priežastis.",
-    "Gebėjimo savarankiškai planuoti savo darbą, koordinuoti kelis procesus ir prisiimti atsakomybę už rezultatą."
-   ],
-   "summary": null,
-   "flags": [
-    "Nuotolinis"
-   ],
-   "posted_at": "2026-12-02T17:19:52+00:00",
-   "valid_through": "2027-01-01T17:21:03+00:00",
-   "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-01T20:46:44+00:00",
-   "last_checked": "2027-01-01T20:46:44+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -891,7 +856,7 @@
    "source": "cvonline",
    "url": "https://www.cvonline.lt/vacancy/1692460/personalo-valdymo-inovacijos-uab/hr-koordinatore-ius-migracijos-specialiste-as",
    "title": "HR koordinatorė (-ius) / Migracijos specialistė (-as)",
-   "company": "801",
+   "company": "811",
    "company_activity": "Mūsų klientė - sparčiai auganti ir inovatyvi įmonių grupė, kuri savo klientams teikia modernius, patikimus ir efektyvius logistikos sprendimus. Šią komandą vienija profesionalumas, draugiška darbo atmosfera ir nuolatinis siekis tobulėti. Įmonė vertina naujas idėjas, technologijų naudojimą ir tvarias praktikas, todėl čia aplinka yra dinamiška, įkvep",
    "city": "Vilnius",
    "employment_type": null,
@@ -910,8 +875,8 @@
    "posted_at": "2026-12-17T06:19:52+00:00",
    "valid_through": "2027-01-16T23:59:00+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -919,7 +884,7 @@
    "source": "cvonline",
    "url": "https://www.cvonline.lt/vacancy/1690322/quadigi-uab/hr-team-lead-maternity-cover",
    "title": "HR Team Lead (Maternity Cover)",
-   "company": "958",
+   "company": "971",
    "company_activity": null,
    "city": "Vilnius",
    "employment_type": null,
@@ -938,8 +903,8 @@
    "posted_at": "2026-12-10T17:19:52+00:00",
    "valid_through": "2027-01-09T23:59:00+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -947,7 +912,7 @@
    "source": "cvonline",
    "url": "https://www.cvonline.lt/vacancy/1689651/vaatc-uab/personalo-partneris-e",
    "title": "Personalo partneris (- ė)",
-   "company": "1976",
+   "company": "1988",
    "company_activity": null,
    "city": "Vilnius",
    "employment_type": null,
@@ -973,8 +938,8 @@
    "posted_at": "2026-12-08T17:19:52+00:00",
    "valid_through": "2027-01-07T23:59:00+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -1002,7 +967,7 @@
    "valid_through": "2027-01-07T23:59:00+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
    "last_seen": "2026-12-30T11:43:44+00:00",
-   "last_checked": "2027-01-01T20:46:44+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -1010,7 +975,7 @@
    "source": "cvonline",
    "url": "https://www.cvonline.lt/vacancy/1688048/alliance-for-recruitment-uab/country-head-lithuania-recruitment-team-lead",
    "title": "Country Head Lithuania / Recruitment Team Lead",
-   "company": "979",
+   "company": "990",
    "company_activity": null,
    "city": "Vilnius",
    "employment_type": null,
@@ -1034,8 +999,8 @@
    "posted_at": "2026-12-03T17:19:52+00:00",
    "valid_through": "2027-01-07T23:59:00+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -1068,7 +1033,7 @@
    "valid_through": "2027-01-01T23:59:00+00:00",
    "first_seen": "2026-12-17T17:19:52+00:00",
    "last_seen": "2027-01-01T20:46:44+00:00",
-   "last_checked": "2027-01-01T20:46:44+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -1102,8 +1067,8 @@
    "posted_at": "2026-12-11T17:19:52+00:00",
    "valid_through": null,
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -1137,8 +1102,8 @@
    "posted_at": "2026-12-10T17:19:52+00:00",
    "valid_through": null,
    "first_seen": "2026-12-17T17:19:52+00:00",
-   "last_seen": "2027-01-02T01:54:32+00:00",
-   "last_checked": "2027-01-02T01:54:32+00:00",
+   "last_seen": "2027-01-02T08:58:52+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -1171,7 +1136,7 @@
    "valid_through": null,
    "first_seen": "2026-12-17T17:19:52+00:00",
    "last_seen": "2026-12-18T06:26:35+00:00",
-   "last_checked": "2027-01-01T20:46:44+00:00",
+   "last_checked": "2027-01-02T08:58:52+00:00",
    "ai": null
   },
   {
@@ -1204,7 +1169,7 @@
    "flags": [],
    "first_seen": "2026-12-17T16:44:53+00:00",
    "last_seen": "2026-12-17T16:44:53+00:00",
-   "last_checked": "2027-01-01T20:46:44+00:00"
+   "last_checked": "2027-01-02T08:58:52+00:00"
   },
   {
    "url": "https://www.cvbankas.lt/vairuotoju-atranku-specialiste-as-tentiniai-vilkikai-autoveziai-vilniuje/1-14104693",
@@ -1236,7 +1201,7 @@
    "flags": [],
    "first_seen": "2026-12-17T16:44:53+00:00",
    "last_seen": "2026-12-30T19:21:45+00:00",
-   "last_checked": "2027-01-01T20:46:44+00:00"
+   "last_checked": "2027-01-02T08:58:52+00:00"
   }
  ]
 }
